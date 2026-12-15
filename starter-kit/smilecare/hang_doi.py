@@ -73,17 +73,17 @@ class LinkedQueue:
         # PHA_2
         current = self.head
         prev = None
+        while current is not None:
+            if current.value == value:
+                if prev is None:
+                    self.head = self.head.next
+                else:
+                    prev.next = current.next
 
-        if current.value == value:
-            if prev is None:
-                self.head = self.head.next
-            else:
-                prev.next = current.next
-
-            if self.tail == current:
-                self.tail = prev
-            self._size -= 1
-            return True
-        prev    = current
-        current = current.next
+                if current.next is None:
+                    self.tail = prev
+                self._size -= 1
+                return True
+            prev    = current
+            current = current.next
         return False
